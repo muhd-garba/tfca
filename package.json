@@ -1,0 +1,13 @@
+{
+  "name": "tfca-nextjs-project",
+  "private": true,
+  "workspaces": [
+    "tfca-website"
+  ],
+  "scripts": {
+    "dev": "cd tfca-website && npm run dev",
+    "build": "cd tfca-website && npm run build",
+    "start": "cd tfca-website && npm run start",
+    "lint": "cd tfca-website && npm run lint"
+  }
+}
