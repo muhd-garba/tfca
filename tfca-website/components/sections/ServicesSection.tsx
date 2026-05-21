@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import React from "react";
 import { SERVICES } from "@/lib/data";
 
 const featured = SERVICES.slice(0, 6);
@@ -51,11 +52,11 @@ export default function ServicesSection() {
                 borderRadius: "2px", padding: "16px 18px", display: "flex", alignItems: "center",
                 gap: "10px", textDecoration: "none", transition: "all 0.3s", color: "inherit"
               }}
-              onMouseEnter={(e) => {
+              onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => {
                 e.currentTarget.style.background = "rgba(201,168,76,0.06)";
                 e.currentTarget.style.borderColor = "rgba(201,168,76,0.35)";
               }}
-              onMouseLeave={(e) => {
+              onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => {
                 e.currentTarget.style.background = "rgba(255,255,255,0.03)";
                 e.currentTarget.style.borderColor = "rgba(201,168,76,0.15)";
               }}
@@ -83,12 +84,12 @@ function ServiceCard({ svc }: { svc: typeof SERVICES[0] }) {
         borderRadius: "4px", padding: "32px", textDecoration: "none", color: "inherit",
         display: "block", transition: "all 0.35s", position: "relative", overflow: "hidden"
       }}
-      onMouseEnter={(e) => {
+      onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => {
         e.currentTarget.style.background = "rgba(201,168,76,0.05)";
         e.currentTarget.style.borderColor = "rgba(201,168,76,0.45)";
         e.currentTarget.style.transform = "translateY(-4px)";
       }}
-      onMouseLeave={(e) => {
+      onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => {
         e.currentTarget.style.background = "rgba(255,255,255,0.03)";
         e.currentTarget.style.borderColor = "rgba(201,168,76,0.18)";
         e.currentTarget.style.transform = "translateY(0)";

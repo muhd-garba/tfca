@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import React from "react";
 import { SERVICES } from "@/lib/data";
 
 type Service = typeof SERVICES[0];
@@ -81,8 +82,8 @@ export default function ServicePageClient({ svc, others }: { svc: Service; other
           {others.map((o) => (
             <Link key={o.slug} href={`/services/${o.slug}`}
               style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(201,168,76,0.18)", borderRadius: "4px", padding: "24px", textDecoration: "none", color: "inherit", display: "block", transition: "all 0.3s" }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(201,168,76,0.05)"; e.currentTarget.style.borderColor = "rgba(201,168,76,0.4)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(255,255,255,0.03)"; e.currentTarget.style.borderColor = "rgba(201,168,76,0.18)"; }}
+              onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.background = "rgba(201,168,76,0.05)"; e.currentTarget.style.borderColor = "rgba(201,168,76,0.4)"; }}
+              onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.background = "rgba(255,255,255,0.03)"; e.currentTarget.style.borderColor = "rgba(201,168,76,0.18)"; }}
             >
               <div style={{ fontSize: "1.3rem", marginBottom: "12px" }}>{o.icon}</div>
               <h3 style={{ fontSize: "0.84rem", fontWeight: 600, marginBottom: "8px" }}>{o.title}</h3>

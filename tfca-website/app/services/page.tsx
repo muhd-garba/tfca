@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import React from "react";
 import Image from "next/image";
 import { SERVICES } from "@/lib/data";
 
@@ -29,8 +30,8 @@ export default function ServicesPage() {
           {SERVICES.map((svc) => (
             <Link key={svc.slug} href={`/services/${svc.slug}`}
               style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(201,168,76,0.18)", borderRadius: "4px", padding: "36px 32px", textDecoration: "none", color: "inherit", display: "block", transition: "all 0.35s" }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(201,168,76,0.05)"; e.currentTarget.style.borderColor = "rgba(201,168,76,0.45)"; e.currentTarget.style.transform = "translateY(-4px)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(255,255,255,0.03)"; e.currentTarget.style.borderColor = "rgba(201,168,76,0.18)"; e.currentTarget.style.transform = "translateY(0)"; }}
+              onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.background = "rgba(201,168,76,0.05)"; e.currentTarget.style.borderColor = "rgba(201,168,76,0.45)"; e.currentTarget.style.transform = "translateY(-4px)"; }}
+              onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.background = "rgba(255,255,255,0.03)"; e.currentTarget.style.borderColor = "rgba(201,168,76,0.18)"; e.currentTarget.style.transform = "translateY(0)"; }}
             >
               <div style={{ width: "52px", height: "52px", background: "rgba(201,168,76,0.1)", borderRadius: "2px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.5rem", marginBottom: "20px" }}>{svc.icon}</div>
               <h3 style={{ fontSize: "0.9rem", fontWeight: 600, marginBottom: "12px" }}>{svc.title}</h3>
